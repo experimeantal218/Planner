@@ -17,11 +17,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # No cache here — avoids lockfile requirement entirely
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 18
 
+      # Works with or without package-lock.json
       - name: Install
         run: npm install
 
